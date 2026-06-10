@@ -5086,6 +5086,9 @@ def _desktop_linux_sandbox_fixup(packaged_executable: Path) -> bool:
     if sys.platform != "linux":
         return True
 
+    if os.environ.get("ELECTRON_DISABLE_SANDBOX"):
+        return True
+
     sandbox = packaged_executable.parent / "chrome-sandbox"
     if not sandbox.exists():
         print(f"✗ Hermes Desktop is missing Electron's Linux sandbox helper: {sandbox}")
